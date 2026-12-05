@@ -1,0 +1,583 @@
+{
+  "name": "AI-Agent Competitor Ad Spy, EU DSA Impressions & Agency Pitch Pipeline (Ad Intel)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🚀 Setup & Credentials (2 Minutes)\n\nAutomates **competitor Google Ads Transparency teardowns, EU DSA impression benchmarking, server-side CAPI gap detection, and AI-synthesized agency outreach briefs**.\n\n### Required Environment Variables & Credentials\n1. **Ad Intel API Key (RapidAPI):** Subscribe to **Ad Intel** on RapidAPI and set `RAPIDAPI_KEY` in n8n Environment Variables (`={{ $env.RAPIDAPI_KEY }}`).\n2. **OpenAI Credential:** Connect your OpenAI API credential on the **OpenAI Chat Model** node (`gpt-4o-mini` default).\n3. **Slack & Gmail:** Connect OAuth2 credentials for human-in-the-loop prospect alerts and executive pitch review.\n4. **Google Sheets:** Connect OAuth2 and select a spreadsheet with a `Competitor_Ad_Ledger` tab.\n\n### Video Walkthrough\nReplace `VIDEO_ID` with your walkthrough video:\n`@[youtube](VIDEO_ID)`",
+        "height": 380,
+        "width": 540,
+        "color": 4
+      },
+      "id": "sticky-setup-credentials",
+      "name": "Setup & Credentials",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, -180]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Intake & Competitor Selection\nSupports on-demand **Agency Prospecting Form** submissions or automated **Weekly Competitor Radar** runs.\nNormalizes the prospect domain and builds a 2–5 domain peer benchmark cohort.",
+        "height": 160,
+        "width": 540,
+        "color": 5
+      },
+      "id": "sticky-intake-selection",
+      "name": "1. Intake & Competitor Selection",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [80, 240]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Multi-Endpoint Ad Intel + AI Strategist Agent\nChains **`/v1/audit`** → **`/v1/compare`** → **`/v1/pitch-pack`** with automatic retries, then feeds live creative longevity, EU DSA impressions, and CAPI telemetry into the **AI Paid-Media Strategist**.",
+        "height": 160,
+        "width": 1020,
+        "color": 6
+      },
+      "id": "sticky-intel-agent",
+      "name": "2. Multi-Endpoint Ad Intel + AI Strategist Agent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [660, 240]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Human-in-the-Loop Slack & Sheets Ledger\nRoutes prospects across **`High Spend / Missing CAPI`**, **`Active Advertiser`**, and **`Organic Only`**, alerting `#paid-growth` in Slack, sending a review-ready pitch brief via Gmail, and logging to Google Sheets.",
+        "height": 160,
+        "width": 720,
+        "color": 7
+      },
+      "id": "sticky-hitl-ledger",
+      "name": "3. Human-in-the-Loop Slack & Sheets Ledger",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1720, 240]
+    },
+    {
+      "parameters": {
+        "formTitle": "Competitor Ad Spy & Agency Pitch Generator",
+        "formDescription": "Submit a prospect domain and 1–4 competitors to audit Google Ads, EU DSA impressions, CAPI posture, and generate a custom AI growth brief.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Prospect Domain",
+              "placeholder": "monday.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Competitor Domains (comma-separated)",
+              "placeholder": "asana.com, clickup.com, linear.app",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Agency Specialty",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  { "option": "full_funnel" },
+                  { "option": "paid_search" },
+                  { "option": "paid_social" },
+                  { "option": "youtube_creative" },
+                  { "option": "cro_tracking" }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Reviewer Email",
+              "fieldType": "email",
+              "placeholder": "strategist@example.com",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "form-trigger-ad-spy",
+      "name": "Competitor Ad Spy Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [100, 460],
+      "webhookId": "ad-intel-competitor-spy-form"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-weekly",
+      "name": "Weekly Competitor Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [100, 660]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cleanDomain = (raw) => String(raw || '').trim().toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0].trim();\n\nreturn items.map((item) => {\n  const src = item.json || {};\n  const prospectDomain = cleanDomain(src['Prospect Domain'] || src.target || 'monday.com');\n  const rawPeers = String(src['Competitor Domains (comma-separated)'] || src.competitors || 'asana.com, clickup.com');\n  const peers = rawPeers\n    .split(',')\n    .map(cleanDomain)\n    .filter((d) => /^[a-z0-9.-]+\\.[a-z]{2,}$/.test(d) && d !== prospectDomain);\n\n  const compareTargets = [prospectDomain, ...peers].slice(0, 5);\n  if (compareTargets.length < 2) {\n    compareTargets.push('notion.so');\n  }\n\n  const agencySpecialty = String(src['Agency Specialty'] || src.agencySpecialty || 'full_funnel').trim();\n  const reviewerEmail = String(src['Reviewer Email'] || src.reviewerEmail || 'growth-team@example.com').trim();\n\n  return {\n    json: {\n      prospectDomain,\n      compareTargets,\n      agencySpecialty,\n      reviewerEmail,\n      requestedAt: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "id": "code-normalize-domains",
+      "name": "Normalize Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [380, 560]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ad-intel.p.rapidapi.com/v1/audit",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "ad-intel.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ target: $json.prospectDomain, maxCreatives: 25, inspectDsaSampleCount: 2 }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "http-ad-intel-audit",
+      "name": "Audit Prospect Advertiser",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 560],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ad-intel.p.rapidapi.com/v1/compare",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "ad-intel.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ targets: $('Normalize Domains').first().json.compareTargets }) }}",
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "http-ad-intel-compare",
+      "name": "Compare Competitor Ad Matrix",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 560],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ad-intel.p.rapidapi.com/v1/pitch-pack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "ad-intel.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ target: $('Normalize Domains').first().json.prospectDomain, agencySpecialty: $('Normalize Domains').first().json.agencySpecialty }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "http-ad-intel-pitch-pack",
+      "name": "Generate Growth Pitch Pack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 560],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ `Prospect Domain: ${$('Normalize Domains').first().json.prospectDomain}\nAgency Specialty: ${$('Normalize Domains').first().json.agencySpecialty}\n\n1) Prospect Ad Audit:\n${JSON.stringify($('Audit Prospect Advertiser').first().json)}\n\n2) Peer Comparison Matrix:\n${JSON.stringify($('Compare Competitor Ad Matrix').first().json)}\n\n3) Deterministic Pitch Pack:\n${JSON.stringify($json)}\n\nSynthesize:\n- 3 sharp creative counter-angles against ${$('Compare Competitor Ad Matrix').first().json.leaderDomain || 'top competitors'}\n- Server-side CAPI & attribution signal-loss assessment\n- A concise 120-word executive outreach brief ready for human review.` }}",
+        "options": {
+          "systemMessage": "You are a Principal Paid-Media Growth Strategist. Ground every claim strictly in the supplied Google Ads Transparency, EU DSA impression, CAPI DNS CNAME, and funnel JSON data. Never fabricate ad metrics."
+        }
+      },
+      "id": "agent-paid-media-strategist",
+      "name": "AI Paid-Media Strategist",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [1460, 560]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "lm-openai-strategist",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [1460, 780]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Audit Prospect Advertiser').first().json.isActivelyAdvertising && !$('Audit Prospect Advertiser').first().json.pixelCapi?.serverSideTracking?.detected ? 'High Spend / Missing CAPI' : ($('Audit Prospect Advertiser').first().json.isActivelyAdvertising ? 'Active Advertiser' : 'Organic Only') }}",
+                    "rightValue": "High Spend / Missing CAPI",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Spend / Missing CAPI"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Audit Prospect Advertiser').first().json.isActivelyAdvertising && !$('Audit Prospect Advertiser').first().json.pixelCapi?.serverSideTracking?.detected ? 'High Spend / Missing CAPI' : ($('Audit Prospect Advertiser').first().json.isActivelyAdvertising ? 'Active Advertiser' : 'Organic Only') }}",
+                    "rightValue": "Active Advertiser",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Active Advertiser"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Audit Prospect Advertiser').first().json.isActivelyAdvertising && !$('Audit Prospect Advertiser').first().json.pixelCapi?.serverSideTracking?.detected ? 'High Spend / Missing CAPI' : ($('Audit Prospect Advertiser').first().json.isActivelyAdvertising ? 'Active Advertiser' : 'Organic Only') }}",
+                    "rightValue": "Organic Only",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Organic Only"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "switch-paid-segment",
+      "name": "Route by Paid Segment",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1760, 560]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
+        },
+        "text": "={{ `🎯 *High Spend / Missing CAPI Prospect Detected*\n*Domain:* ${$('Audit Prospect Advertiser').first().json.domain} | *Grade:* ${$('Audit Prospect Advertiser').first().json.adGrade} (${$('Audit Prospect Advertiser').first().json.adMaturityScore}/100)\n*Category Leader:* ${$('Compare Competitor Ad Matrix').first().json.leaderDomain}\n*Pitch Subject:* ${$('Generate Growth Pitch Pack').first().json.coldEmailSubject}\n\n*AI Paid-Media Strategist Brief:*\n${$json.output}` }}",
+        "otherOptions": {}
+      },
+      "id": "slack-prospect-alert",
+      "name": "Slack — Prospect Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [2040, 420]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalize Domains').first().json.reviewerEmail }}",
+        "subject": "={{ `[Ad Intel Brief] ${$('Audit Prospect Advertiser').first().json.domain} — ${$('Generate Growth Pitch Pack').first().json.coldEmailSubject}` }}",
+        "emailType": "text",
+        "message": "={{ `Executive Paid-Media Growth Brief (${$('Audit Prospect Advertiser').first().json.domain})\n\nAd Maturity Score: ${$('Audit Prospect Advertiser').first().json.adMaturityScore}/100 (Grade ${$('Audit Prospect Advertiser').first().json.adGrade})\nBenchmark Leader: ${$('Compare Competitor Ad Matrix').first().json.leaderDomain}\n\n--- AI Strategist Synthesis ---\n${$('AI Paid-Media Strategist').first().json.output}\n\n--- Suggested Cold Email ---\nSubject: ${$('Generate Growth Pitch Pack').first().json.coldEmailSubject}\n\n${$('Generate Growth Pitch Pack').first().json.coldEmailBody}` }}",
+        "options": {}
+      },
+      "id": "gmail-pitch-brief",
+      "name": "Gmail — Send Pitch Brief",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2300, 480]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Competitor_Ad_Ledger",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "auditedAt": "={{ $('Normalize Domains').first().json.requestedAt }}",
+            "domain": "={{ $('Audit Prospect Advertiser').first().json.domain }}",
+            "adGrade": "={{ $('Audit Prospect Advertiser').first().json.adGrade }}",
+            "adMaturityScore": "={{ $('Audit Prospect Advertiser').first().json.adMaturityScore }}",
+            "isActivelyAdvertising": "={{ $('Audit Prospect Advertiser').first().json.isActivelyAdvertising }}",
+            "serverSideCapi": "={{ $('Audit Prospect Advertiser').first().json.pixelCapi?.serverSideTracking?.detected ?? false }}",
+            "leaderDomain": "={{ $('Compare Competitor Ad Matrix').first().json.leaderDomain }}",
+            "coldEmailSubject": "={{ $('Generate Growth Pitch Pack').first().json.coldEmailSubject }}",
+            "aiBrief": "={{ $('AI Paid-Media Strategist').first().json.output }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-competitor-ledger",
+      "name": "Google Sheets — Competitor Ad Ledger",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2040, 680]
+    },
+    {
+      "parameters": {},
+      "id": "error-trigger-ad-spy",
+      "name": "On Pipeline Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [100, 920]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
+        },
+        "text": "={{ `⚠️ *Ad Intel Competitor Spy Workflow Failed*\nNode: ${$json.execution?.lastNodeExecuted || 'Unknown'}\nError: ${$json.execution?.error?.message || 'Unexpected workflow failure'}` }}",
+        "otherOptions": {}
+      },
+      "id": "slack-error-failure-alert",
+      "name": "Slack — Pipeline Failure Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [380, 920]
+    }
+  ],
+  "connections": {
+    "Competitor Ad Spy Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Competitor Schedule": {
+      "main": [
+        [
+          {
+            "node": "Normalize Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Domains": {
+      "main": [
+        [
+          {
+            "node": "Audit Prospect Advertiser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Prospect Advertiser": {
+      "main": [
+        [
+          {
+            "node": "Compare Competitor Ad Matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Competitor Ad Matrix": {
+      "main": [
+        [
+          {
+            "node": "Generate Growth Pitch Pack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Growth Pitch Pack": {
+      "main": [
+        [
+          {
+            "node": "AI Paid-Media Strategist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Paid-Media Strategist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Paid-Media Strategist": {
+      "main": [
+        [
+          {
+            "node": "Route by Paid Segment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Paid Segment": {
+      "main": [
+        [
+          {
+            "node": "Slack — Prospect Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets — Competitor Ad Ledger",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail — Send Pitch Brief",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets — Competitor Ad Ledger",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets — Competitor Ad Ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack — Prospect Alert": {
+      "main": [
+        [
+          {
+            "node": "Gmail — Send Pitch Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Pipeline Error": {
+      "main": [
+        [
+          {
+            "node": "Slack — Pipeline Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

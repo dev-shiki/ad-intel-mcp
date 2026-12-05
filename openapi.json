@@ -1,0 +1,3030 @@
+{
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://ads.novrana.com"
+    }
+  ],
+  "info": {
+    "title": "Ad Intel API by Novrana",
+    "version": "1.0.0",
+    "description": "Google Ads Transparency RPC Creative Longevity, EU DSA Country & Beneficiary Forensics, First-Party DNS CNAME CAPI & Pixel X-Ray, Agency Pitch Pack Generator, and Multi-Tenant Competitor Ad Drift Webhooks."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/audit": {
+      "post": {
+        "summary": "Full advertiser paid-acquisition, evergreen creative longevity, EU DSA & CAPI audit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "regionCode": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
+                  },
+                  "maxCreatives": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60,
+                    "default": 25
+                  },
+                  "inspectDsaSampleCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "default": 2
+                  },
+                  "bypassCache": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "target"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Advertiser paid-acquisition audit report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "auditedAt": {
+                      "type": "string"
+                    },
+                    "adMaturityScore": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "adGrade": {
+                      "type": "string",
+                      "enum": [
+                        "A+",
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "F"
+                      ]
+                    },
+                    "isActivelyAdvertising": {
+                      "type": "boolean"
+                    },
+                    "verifiedLegalEntity": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "billingCountry": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "primaryAdvertiserId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "advertiserAccounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiserId": {
+                            "type": "string"
+                          },
+                          "legalName": {
+                            "type": "string"
+                          },
+                          "billingCountry": {
+                            "type": "string"
+                          },
+                          "verified": {
+                            "type": "boolean"
+                          },
+                          "estimatedAdCountMin": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "estimatedAdCountMax": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "advertiserId",
+                          "legalName",
+                          "billingCountry",
+                          "verified"
+                        ]
+                      }
+                    },
+                    "evergreen": {
+                      "type": "object",
+                      "properties": {
+                        "totalSampledCreatives": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "testingCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "scalingCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "evergreenCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "flagshipCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "launchedLast7d": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "launchedLast30d": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "maxDaysActive": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "medianDaysActive": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "formatBreakdown": {
+                          "type": "object",
+                          "properties": {
+                            "TEXT": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "IMAGE": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "VIDEO": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "UNKNOWN": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "TEXT",
+                            "IMAGE",
+                            "VIDEO",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "creativeSurvivalRate": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "totalSampledCreatives",
+                        "testingCount",
+                        "scalingCount",
+                        "evergreenCount",
+                        "flagshipCount",
+                        "launchedLast7d",
+                        "launchedLast30d",
+                        "maxDaysActive",
+                        "medianDaysActive",
+                        "formatBreakdown",
+                        "creativeSurvivalRate"
+                      ]
+                    },
+                    "topCreatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiserId": {
+                            "type": "string"
+                          },
+                          "creativeId": {
+                            "type": "string"
+                          },
+                          "advertiserLegalName": {
+                            "type": "string"
+                          },
+                          "domain": {
+                            "type": "string"
+                          },
+                          "format": {
+                            "type": "string",
+                            "enum": [
+                              "TEXT",
+                              "IMAGE",
+                              "VIDEO",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "firstShownAt": {
+                            "type": "string"
+                          },
+                          "lastShownAt": {
+                            "type": "string"
+                          },
+                          "daysActive": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "longevityTier": {
+                            "type": "string",
+                            "enum": [
+                              "testing",
+                              "scaling",
+                              "evergreen",
+                              "flagship"
+                            ]
+                          },
+                          "previewImageUrl": {
+                            "type": "string"
+                          },
+                          "previewHtmlSnippet": {
+                            "type": "string"
+                          },
+                          "youtubeVideoId": {
+                            "type": "string"
+                          },
+                          "transparencyUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "advertiserId",
+                          "creativeId",
+                          "advertiserLegalName",
+                          "format",
+                          "firstShownAt",
+                          "lastShownAt",
+                          "daysActive",
+                          "longevityTier",
+                          "transparencyUrl"
+                        ]
+                      }
+                    },
+                    "dsaForensicsSample": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiserId": {
+                            "type": "string"
+                          },
+                          "creativeId": {
+                            "type": "string"
+                          },
+                          "format": {
+                            "type": "string",
+                            "enum": [
+                              "TEXT",
+                              "IMAGE",
+                              "VIDEO",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "lastShownAt": {
+                            "type": "string"
+                          },
+                          "topicTaxonomyId": {
+                            "type": "integer"
+                          },
+                          "beneficiaryOrPayer": {
+                            "type": "string"
+                          },
+                          "externalAgencyDetected": {
+                            "type": "boolean"
+                          },
+                          "targetingSignals": {
+                            "type": "object",
+                            "properties": {
+                              "demographicIncluded": {
+                                "type": "boolean"
+                              },
+                              "demographicExcluded": {
+                                "type": "boolean"
+                              },
+                              "geographicIncluded": {
+                                "type": "boolean"
+                              },
+                              "geographicExcluded": {
+                                "type": "boolean"
+                              },
+                              "contextualOrCustomListIncluded": {
+                                "type": "boolean"
+                              },
+                              "contextualOrCustomListExcluded": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "demographicIncluded",
+                              "demographicExcluded",
+                              "geographicIncluded",
+                              "geographicExcluded",
+                              "contextualOrCustomListIncluded",
+                              "contextualOrCustomListExcluded"
+                            ]
+                          },
+                          "euTotalImpressionsMin": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "euTotalImpressionsMax": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "countries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "criterionId": {
+                                  "type": "integer"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "countryName": {
+                                  "type": "string"
+                                },
+                                "firstShownDate": {
+                                  "type": "string"
+                                },
+                                "lastShownDate": {
+                                  "type": "string"
+                                },
+                                "impressionsMin": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "impressionsMax": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "surfaces": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "criterionId",
+                                "countryCode",
+                                "countryName",
+                                "surfaces"
+                              ]
+                            }
+                          },
+                          "surfaces": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "advertiserId",
+                          "creativeId",
+                          "format",
+                          "externalAgencyDetected",
+                          "targetingSignals",
+                          "countries",
+                          "surfaces"
+                        ]
+                      }
+                    },
+                    "topCountries": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "activeSurfaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "externalAgencyDetected": {
+                      "type": "boolean"
+                    },
+                    "beneficiaryNames": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "pixelCapi": {
+                      "type": "object",
+                      "properties": {
+                        "domain": {
+                          "type": "string"
+                        },
+                        "pixels": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string",
+                                "enum": [
+                                  "ad_network",
+                                  "tag_manager",
+                                  "analytics",
+                                  "affiliate"
+                                ]
+                              },
+                              "extractedIds": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "category",
+                              "extractedIds"
+                            ]
+                          }
+                        },
+                        "serverSideTracking": {
+                          "type": "object",
+                          "properties": {
+                            "detected": {
+                              "type": "boolean"
+                            },
+                            "providers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "cnames": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "subdomain": {
+                                    "type": "string"
+                                  },
+                                  "cnameTarget": {
+                                    "type": "string"
+                                  },
+                                  "provider": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "subdomain",
+                                  "cnameTarget",
+                                  "provider"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "detected",
+                            "providers",
+                            "cnames"
+                          ]
+                        },
+                        "hasGoogleTagManager": {
+                          "type": "boolean"
+                        },
+                        "hasMetaPixel": {
+                          "type": "boolean"
+                        },
+                        "hasLinkedInInsight": {
+                          "type": "boolean"
+                        },
+                        "hasTikTokPixel": {
+                          "type": "boolean"
+                        },
+                        "hasGoogleAdsTag": {
+                          "type": "boolean"
+                        },
+                        "hasAffiliateProgram": {
+                          "type": "boolean"
+                        },
+                        "adsTxtPresent": {
+                          "type": "boolean"
+                        },
+                        "attributionScore": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "domain",
+                        "pixels",
+                        "serverSideTracking",
+                        "hasGoogleTagManager",
+                        "hasMetaPixel",
+                        "hasLinkedInInsight",
+                        "hasTikTokPixel",
+                        "hasGoogleAdsTag",
+                        "hasAffiliateProgram",
+                        "adsTxtPresent",
+                        "attributionScore"
+                      ]
+                    },
+                    "funnel": {
+                      "type": "object",
+                      "properties": {
+                        "heroHeadline": {
+                          "type": "string"
+                        },
+                        "metaDescription": {
+                          "type": "string"
+                        },
+                        "primaryCtaText": {
+                          "type": "string"
+                        },
+                        "acquisitionMotion": {
+                          "type": "string",
+                          "enum": [
+                            "plg_free_trial",
+                            "enterprise_demo",
+                            "hybrid_plg_sales",
+                            "ecommerce_checkout",
+                            "content_lead_magnet",
+                            "unknown"
+                          ]
+                        },
+                        "hasPricingPage": {
+                          "type": "boolean"
+                        },
+                        "hasDemoPage": {
+                          "type": "boolean"
+                        },
+                        "socialProofSignals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "heroHeadline",
+                        "metaDescription",
+                        "primaryCtaText",
+                        "acquisitionMotion",
+                        "hasPricingPage",
+                        "hasDemoPage",
+                        "socialProofSignals"
+                      ]
+                    },
+                    "pitchHooks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "snapshotHash": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "auditedAt",
+                    "adMaturityScore",
+                    "adGrade",
+                    "isActivelyAdvertising",
+                    "verifiedLegalEntity",
+                    "billingCountry",
+                    "primaryAdvertiserId",
+                    "advertiserAccounts",
+                    "evergreen",
+                    "topCreatives",
+                    "dsaForensicsSample",
+                    "topCountries",
+                    "activeSurfaces",
+                    "externalAgencyDetected",
+                    "beneficiaryNames",
+                    "pixelCapi",
+                    "funnel",
+                    "pitchHooks",
+                    "snapshotHash"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/creatives": {
+      "post": {
+        "summary": "Inspect active Google/YouTube ad creatives, longevity tiers, and EU DSA country forensics",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "minDaysActive": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3650,
+                    "default": 0
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "TEXT",
+                      "IMAGE",
+                      "VIDEO",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "maxCreatives": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 60,
+                    "default": 30
+                  },
+                  "inspectDsaTopN": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8,
+                    "default": 3
+                  }
+                },
+                "required": [
+                  "target"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Creative longevity & EU DSA forensic report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "advertiserId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "verifiedLegalEntity": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "totalMatched": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "evergreen": {
+                      "type": "object",
+                      "properties": {
+                        "totalSampledCreatives": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "testingCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "scalingCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "evergreenCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "flagshipCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "launchedLast7d": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "launchedLast30d": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "maxDaysActive": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "medianDaysActive": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "formatBreakdown": {
+                          "type": "object",
+                          "properties": {
+                            "TEXT": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "IMAGE": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "VIDEO": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "UNKNOWN": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "TEXT",
+                            "IMAGE",
+                            "VIDEO",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "creativeSurvivalRate": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "totalSampledCreatives",
+                        "testingCount",
+                        "scalingCount",
+                        "evergreenCount",
+                        "flagshipCount",
+                        "launchedLast7d",
+                        "launchedLast30d",
+                        "maxDaysActive",
+                        "medianDaysActive",
+                        "formatBreakdown",
+                        "creativeSurvivalRate"
+                      ]
+                    },
+                    "creatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiserId": {
+                            "type": "string"
+                          },
+                          "creativeId": {
+                            "type": "string"
+                          },
+                          "advertiserLegalName": {
+                            "type": "string"
+                          },
+                          "domain": {
+                            "type": "string"
+                          },
+                          "format": {
+                            "type": "string",
+                            "enum": [
+                              "TEXT",
+                              "IMAGE",
+                              "VIDEO",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "firstShownAt": {
+                            "type": "string"
+                          },
+                          "lastShownAt": {
+                            "type": "string"
+                          },
+                          "daysActive": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "longevityTier": {
+                            "type": "string",
+                            "enum": [
+                              "testing",
+                              "scaling",
+                              "evergreen",
+                              "flagship"
+                            ]
+                          },
+                          "previewImageUrl": {
+                            "type": "string"
+                          },
+                          "previewHtmlSnippet": {
+                            "type": "string"
+                          },
+                          "youtubeVideoId": {
+                            "type": "string"
+                          },
+                          "transparencyUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "advertiserId",
+                          "creativeId",
+                          "advertiserLegalName",
+                          "format",
+                          "firstShownAt",
+                          "lastShownAt",
+                          "daysActive",
+                          "longevityTier",
+                          "transparencyUrl"
+                        ]
+                      }
+                    },
+                    "dsaForensics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "advertiserId": {
+                            "type": "string"
+                          },
+                          "creativeId": {
+                            "type": "string"
+                          },
+                          "format": {
+                            "type": "string",
+                            "enum": [
+                              "TEXT",
+                              "IMAGE",
+                              "VIDEO",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "lastShownAt": {
+                            "type": "string"
+                          },
+                          "topicTaxonomyId": {
+                            "type": "integer"
+                          },
+                          "beneficiaryOrPayer": {
+                            "type": "string"
+                          },
+                          "externalAgencyDetected": {
+                            "type": "boolean"
+                          },
+                          "targetingSignals": {
+                            "type": "object",
+                            "properties": {
+                              "demographicIncluded": {
+                                "type": "boolean"
+                              },
+                              "demographicExcluded": {
+                                "type": "boolean"
+                              },
+                              "geographicIncluded": {
+                                "type": "boolean"
+                              },
+                              "geographicExcluded": {
+                                "type": "boolean"
+                              },
+                              "contextualOrCustomListIncluded": {
+                                "type": "boolean"
+                              },
+                              "contextualOrCustomListExcluded": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "demographicIncluded",
+                              "demographicExcluded",
+                              "geographicIncluded",
+                              "geographicExcluded",
+                              "contextualOrCustomListIncluded",
+                              "contextualOrCustomListExcluded"
+                            ]
+                          },
+                          "euTotalImpressionsMin": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "euTotalImpressionsMax": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "countries": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "criterionId": {
+                                  "type": "integer"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "countryName": {
+                                  "type": "string"
+                                },
+                                "firstShownDate": {
+                                  "type": "string"
+                                },
+                                "lastShownDate": {
+                                  "type": "string"
+                                },
+                                "impressionsMin": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "impressionsMax": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "surfaces": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "criterionId",
+                                "countryCode",
+                                "countryName",
+                                "surfaces"
+                              ]
+                            }
+                          },
+                          "surfaces": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "advertiserId",
+                          "creativeId",
+                          "format",
+                          "externalAgencyDetected",
+                          "targetingSignals",
+                          "countries",
+                          "surfaces"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "target",
+                    "advertiserId",
+                    "verifiedLegalEntity",
+                    "totalMatched",
+                    "evergreen",
+                    "creatives",
+                    "dsaForensics"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pixels": {
+      "post": {
+        "summary": "X-ray client ad network pixels, GTM, ads.txt, and first-party DNS CNAME server-side CAPI",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  }
+                },
+                "required": [
+                  "target"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pixel & first-party CAPI attribution report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "pixels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "ad_network",
+                              "tag_manager",
+                              "analytics",
+                              "affiliate"
+                            ]
+                          },
+                          "extractedIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "slug",
+                          "name",
+                          "category",
+                          "extractedIds"
+                        ]
+                      }
+                    },
+                    "serverSideTracking": {
+                      "type": "object",
+                      "properties": {
+                        "detected": {
+                          "type": "boolean"
+                        },
+                        "providers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "cnames": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "subdomain": {
+                                "type": "string"
+                              },
+                              "cnameTarget": {
+                                "type": "string"
+                              },
+                              "provider": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "subdomain",
+                              "cnameTarget",
+                              "provider"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "detected",
+                        "providers",
+                        "cnames"
+                      ]
+                    },
+                    "hasGoogleTagManager": {
+                      "type": "boolean"
+                    },
+                    "hasMetaPixel": {
+                      "type": "boolean"
+                    },
+                    "hasLinkedInInsight": {
+                      "type": "boolean"
+                    },
+                    "hasTikTokPixel": {
+                      "type": "boolean"
+                    },
+                    "hasGoogleAdsTag": {
+                      "type": "boolean"
+                    },
+                    "hasAffiliateProgram": {
+                      "type": "boolean"
+                    },
+                    "adsTxtPresent": {
+                      "type": "boolean"
+                    },
+                    "attributionScore": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "pixels",
+                    "serverSideTracking",
+                    "hasGoogleTagManager",
+                    "hasMetaPixel",
+                    "hasLinkedInInsight",
+                    "hasTikTokPixel",
+                    "hasGoogleAdsTag",
+                    "hasAffiliateProgram",
+                    "adsTxtPresent",
+                    "attributionScore"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compare": {
+      "post": {
+        "summary": "Compare 2 to 5 competing advertisers head-to-head across creatives, CAPI, and funnel motion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 253
+                    },
+                    "minItems": 2,
+                    "maxItems": 5
+                  }
+                },
+                "required": [
+                  "targets"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Competitor paid-acquisition matrix",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "comparedAt": {
+                      "type": "string"
+                    },
+                    "leaderDomain": {
+                      "type": "string"
+                    },
+                    "summaryInsights": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "matrix": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "domain": {
+                            "type": "string"
+                          },
+                          "adMaturityScore": {
+                            "type": "number"
+                          },
+                          "adGrade": {
+                            "type": "string",
+                            "enum": [
+                              "A+",
+                              "A",
+                              "B",
+                              "C",
+                              "D",
+                              "F"
+                            ]
+                          },
+                          "isActivelyAdvertising": {
+                            "type": "boolean"
+                          },
+                          "verifiedLegalEntity": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "totalSampledCreatives": {
+                            "type": "number"
+                          },
+                          "evergreenCount": {
+                            "type": "number"
+                          },
+                          "maxDaysActive": {
+                            "type": "number"
+                          },
+                          "videoCount": {
+                            "type": "number"
+                          },
+                          "serverSideCapi": {
+                            "type": "boolean"
+                          },
+                          "pixelCount": {
+                            "type": "number"
+                          },
+                          "acquisitionMotion": {
+                            "type": "string",
+                            "enum": [
+                              "plg_free_trial",
+                              "enterprise_demo",
+                              "hybrid_plg_sales",
+                              "ecommerce_checkout",
+                              "content_lead_magnet",
+                              "unknown"
+                            ]
+                          },
+                          "topCountries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "domain",
+                          "adMaturityScore",
+                          "adGrade",
+                          "isActivelyAdvertising",
+                          "verifiedLegalEntity",
+                          "totalSampledCreatives",
+                          "evergreenCount",
+                          "maxDaysActive",
+                          "videoCount",
+                          "serverSideCapi",
+                          "pixelCount",
+                          "acquisitionMotion",
+                          "topCountries"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "comparedAt",
+                    "leaderDomain",
+                    "summaryInsights",
+                    "matrix"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pitch-pack": {
+      "post": {
+        "summary": "Generate an agency cold outreach email, blindspot diagnosis, and executive audit brief",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "agencySpecialty": {
+                    "type": "string",
+                    "enum": [
+                      "paid_search",
+                      "paid_social",
+                      "youtube_creative",
+                      "cro_tracking",
+                      "full_funnel"
+                    ],
+                    "default": "full_funnel"
+                  }
+                },
+                "required": [
+                  "target"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agency outreach & growth audit pitch pack",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "adMaturityScore": {
+                      "type": "number"
+                    },
+                    "adGrade": {
+                      "type": "string",
+                      "enum": [
+                        "A+",
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "F"
+                      ]
+                    },
+                    "blindspots": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string",
+                            "enum": [
+                              "HIGH",
+                              "MEDIUM",
+                              "LOW"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "evidence": {
+                            "type": "string"
+                          },
+                          "recommendation": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "severity",
+                          "title",
+                          "evidence",
+                          "recommendation"
+                        ]
+                      }
+                    },
+                    "coldEmailSubject": {
+                      "type": "string"
+                    },
+                    "coldEmailBody": {
+                      "type": "string"
+                    },
+                    "executiveAuditMarkdown": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "adMaturityScore",
+                    "adGrade",
+                    "blindspots",
+                    "coldEmailSubject",
+                    "coldEmailBody",
+                    "executiveAuditMarkdown"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diff": {
+      "post": {
+        "summary": "Detect newly launched and retired ad creatives against previous snapshot hash",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "previousCreativeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "previousSnapshotHash": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "target"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Advertiser creative snapshot diff",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "changed": {
+                      "type": "boolean"
+                    },
+                    "previousSnapshotHash": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "currentSnapshotHash": {
+                      "type": "string"
+                    },
+                    "newlyLaunchedCreativeIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "retiredCreativeIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "currentActiveCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "changed",
+                    "previousSnapshotHash",
+                    "currentSnapshotHash",
+                    "newlyLaunchedCreativeIds",
+                    "retiredCreativeIds",
+                    "currentActiveCount",
+                    "summary"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watchlist": {
+      "post": {
+        "summary": "Register a multi-tenant webhook alert for competitor ad creative drift",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "webhookUrl": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "format": "uri"
+                  },
+                  "accountId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "default": "public_api"
+                  }
+                },
+                "required": [
+                  "target",
+                  "webhookUrl"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Watchlist webhook registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "accountId": {
+                      "type": "string"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "webhookHost": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "id",
+                    "accountId",
+                    "domain",
+                    "webhookHost",
+                    "createdAt",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit/batch": {
+      "post": {
+        "summary": "Batch-audit up to 25 advertiser domains in parallel",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 253
+                    },
+                    "minItems": 1,
+                    "maxItems": 25
+                  },
+                  "concurrency": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6,
+                    "default": 4
+                  }
+                },
+                "required": [
+                  "targets"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch advertiser audit results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "succeeded": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "failed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "target": {
+                            "type": "string"
+                          },
+                          "ok": {
+                            "type": "boolean"
+                          },
+                          "data": {
+                            "type": "object",
+                            "properties": {
+                              "domain": {
+                                "type": "string"
+                              },
+                              "auditedAt": {
+                                "type": "string"
+                              },
+                              "adMaturityScore": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "adGrade": {
+                                "type": "string",
+                                "enum": [
+                                  "A+",
+                                  "A",
+                                  "B",
+                                  "C",
+                                  "D",
+                                  "F"
+                                ]
+                              },
+                              "isActivelyAdvertising": {
+                                "type": "boolean"
+                              },
+                              "verifiedLegalEntity": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "billingCountry": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "primaryAdvertiserId": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "advertiserAccounts": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "advertiserId": {
+                                      "type": "string"
+                                    },
+                                    "legalName": {
+                                      "type": "string"
+                                    },
+                                    "billingCountry": {
+                                      "type": "string"
+                                    },
+                                    "verified": {
+                                      "type": "boolean"
+                                    },
+                                    "estimatedAdCountMin": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "estimatedAdCountMax": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "advertiserId",
+                                    "legalName",
+                                    "billingCountry",
+                                    "verified"
+                                  ]
+                                }
+                              },
+                              "evergreen": {
+                                "type": "object",
+                                "properties": {
+                                  "totalSampledCreatives": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "testingCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "scalingCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "evergreenCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "flagshipCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "launchedLast7d": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "launchedLast30d": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "maxDaysActive": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "medianDaysActive": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "formatBreakdown": {
+                                    "type": "object",
+                                    "properties": {
+                                      "TEXT": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      },
+                                      "IMAGE": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      },
+                                      "VIDEO": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      },
+                                      "UNKNOWN": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      }
+                                    },
+                                    "required": [
+                                      "TEXT",
+                                      "IMAGE",
+                                      "VIDEO",
+                                      "UNKNOWN"
+                                    ]
+                                  },
+                                  "creativeSurvivalRate": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                  }
+                                },
+                                "required": [
+                                  "totalSampledCreatives",
+                                  "testingCount",
+                                  "scalingCount",
+                                  "evergreenCount",
+                                  "flagshipCount",
+                                  "launchedLast7d",
+                                  "launchedLast30d",
+                                  "maxDaysActive",
+                                  "medianDaysActive",
+                                  "formatBreakdown",
+                                  "creativeSurvivalRate"
+                                ]
+                              },
+                              "topCreatives": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "advertiserId": {
+                                      "type": "string"
+                                    },
+                                    "creativeId": {
+                                      "type": "string"
+                                    },
+                                    "advertiserLegalName": {
+                                      "type": "string"
+                                    },
+                                    "domain": {
+                                      "type": "string"
+                                    },
+                                    "format": {
+                                      "type": "string",
+                                      "enum": [
+                                        "TEXT",
+                                        "IMAGE",
+                                        "VIDEO",
+                                        "UNKNOWN"
+                                      ]
+                                    },
+                                    "firstShownAt": {
+                                      "type": "string"
+                                    },
+                                    "lastShownAt": {
+                                      "type": "string"
+                                    },
+                                    "daysActive": {
+                                      "type": "number",
+                                      "minimum": 0
+                                    },
+                                    "longevityTier": {
+                                      "type": "string",
+                                      "enum": [
+                                        "testing",
+                                        "scaling",
+                                        "evergreen",
+                                        "flagship"
+                                      ]
+                                    },
+                                    "previewImageUrl": {
+                                      "type": "string"
+                                    },
+                                    "previewHtmlSnippet": {
+                                      "type": "string"
+                                    },
+                                    "youtubeVideoId": {
+                                      "type": "string"
+                                    },
+                                    "transparencyUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "advertiserId",
+                                    "creativeId",
+                                    "advertiserLegalName",
+                                    "format",
+                                    "firstShownAt",
+                                    "lastShownAt",
+                                    "daysActive",
+                                    "longevityTier",
+                                    "transparencyUrl"
+                                  ]
+                                }
+                              },
+                              "dsaForensicsSample": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "advertiserId": {
+                                      "type": "string"
+                                    },
+                                    "creativeId": {
+                                      "type": "string"
+                                    },
+                                    "format": {
+                                      "type": "string",
+                                      "enum": [
+                                        "TEXT",
+                                        "IMAGE",
+                                        "VIDEO",
+                                        "UNKNOWN"
+                                      ]
+                                    },
+                                    "lastShownAt": {
+                                      "type": "string"
+                                    },
+                                    "topicTaxonomyId": {
+                                      "type": "integer"
+                                    },
+                                    "beneficiaryOrPayer": {
+                                      "type": "string"
+                                    },
+                                    "externalAgencyDetected": {
+                                      "type": "boolean"
+                                    },
+                                    "targetingSignals": {
+                                      "type": "object",
+                                      "properties": {
+                                        "demographicIncluded": {
+                                          "type": "boolean"
+                                        },
+                                        "demographicExcluded": {
+                                          "type": "boolean"
+                                        },
+                                        "geographicIncluded": {
+                                          "type": "boolean"
+                                        },
+                                        "geographicExcluded": {
+                                          "type": "boolean"
+                                        },
+                                        "contextualOrCustomListIncluded": {
+                                          "type": "boolean"
+                                        },
+                                        "contextualOrCustomListExcluded": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "demographicIncluded",
+                                        "demographicExcluded",
+                                        "geographicIncluded",
+                                        "geographicExcluded",
+                                        "contextualOrCustomListIncluded",
+                                        "contextualOrCustomListExcluded"
+                                      ]
+                                    },
+                                    "euTotalImpressionsMin": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "euTotalImpressionsMax": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "countries": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "criterionId": {
+                                            "type": "integer"
+                                          },
+                                          "countryCode": {
+                                            "type": "string"
+                                          },
+                                          "countryName": {
+                                            "type": "string"
+                                          },
+                                          "firstShownDate": {
+                                            "type": "string"
+                                          },
+                                          "lastShownDate": {
+                                            "type": "string"
+                                          },
+                                          "impressionsMin": {
+                                            "type": "integer",
+                                            "minimum": 0
+                                          },
+                                          "impressionsMax": {
+                                            "type": "integer",
+                                            "minimum": 0
+                                          },
+                                          "surfaces": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "criterionId",
+                                          "countryCode",
+                                          "countryName",
+                                          "surfaces"
+                                        ]
+                                      }
+                                    },
+                                    "surfaces": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "advertiserId",
+                                    "creativeId",
+                                    "format",
+                                    "externalAgencyDetected",
+                                    "targetingSignals",
+                                    "countries",
+                                    "surfaces"
+                                  ]
+                                }
+                              },
+                              "topCountries": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "activeSurfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "externalAgencyDetected": {
+                                "type": "boolean"
+                              },
+                              "beneficiaryNames": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "pixelCapi": {
+                                "type": "object",
+                                "properties": {
+                                  "domain": {
+                                    "type": "string"
+                                  },
+                                  "pixels": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "slug": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "category": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ad_network",
+                                            "tag_manager",
+                                            "analytics",
+                                            "affiliate"
+                                          ]
+                                        },
+                                        "extractedIds": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "slug",
+                                        "name",
+                                        "category",
+                                        "extractedIds"
+                                      ]
+                                    }
+                                  },
+                                  "serverSideTracking": {
+                                    "type": "object",
+                                    "properties": {
+                                      "detected": {
+                                        "type": "boolean"
+                                      },
+                                      "providers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "cnames": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "subdomain": {
+                                              "type": "string"
+                                            },
+                                            "cnameTarget": {
+                                              "type": "string"
+                                            },
+                                            "provider": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "subdomain",
+                                            "cnameTarget",
+                                            "provider"
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "detected",
+                                      "providers",
+                                      "cnames"
+                                    ]
+                                  },
+                                  "hasGoogleTagManager": {
+                                    "type": "boolean"
+                                  },
+                                  "hasMetaPixel": {
+                                    "type": "boolean"
+                                  },
+                                  "hasLinkedInInsight": {
+                                    "type": "boolean"
+                                  },
+                                  "hasTikTokPixel": {
+                                    "type": "boolean"
+                                  },
+                                  "hasGoogleAdsTag": {
+                                    "type": "boolean"
+                                  },
+                                  "hasAffiliateProgram": {
+                                    "type": "boolean"
+                                  },
+                                  "adsTxtPresent": {
+                                    "type": "boolean"
+                                  },
+                                  "attributionScore": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                  }
+                                },
+                                "required": [
+                                  "domain",
+                                  "pixels",
+                                  "serverSideTracking",
+                                  "hasGoogleTagManager",
+                                  "hasMetaPixel",
+                                  "hasLinkedInInsight",
+                                  "hasTikTokPixel",
+                                  "hasGoogleAdsTag",
+                                  "hasAffiliateProgram",
+                                  "adsTxtPresent",
+                                  "attributionScore"
+                                ]
+                              },
+                              "funnel": {
+                                "type": "object",
+                                "properties": {
+                                  "heroHeadline": {
+                                    "type": "string"
+                                  },
+                                  "metaDescription": {
+                                    "type": "string"
+                                  },
+                                  "primaryCtaText": {
+                                    "type": "string"
+                                  },
+                                  "acquisitionMotion": {
+                                    "type": "string",
+                                    "enum": [
+                                      "plg_free_trial",
+                                      "enterprise_demo",
+                                      "hybrid_plg_sales",
+                                      "ecommerce_checkout",
+                                      "content_lead_magnet",
+                                      "unknown"
+                                    ]
+                                  },
+                                  "hasPricingPage": {
+                                    "type": "boolean"
+                                  },
+                                  "hasDemoPage": {
+                                    "type": "boolean"
+                                  },
+                                  "socialProofSignals": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "heroHeadline",
+                                  "metaDescription",
+                                  "primaryCtaText",
+                                  "acquisitionMotion",
+                                  "hasPricingPage",
+                                  "hasDemoPage",
+                                  "socialProofSignals"
+                                ]
+                              },
+                              "pitchHooks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "snapshotHash": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "domain",
+                              "auditedAt",
+                              "adMaturityScore",
+                              "adGrade",
+                              "isActivelyAdvertising",
+                              "verifiedLegalEntity",
+                              "billingCountry",
+                              "primaryAdvertiserId",
+                              "advertiserAccounts",
+                              "evergreen",
+                              "topCreatives",
+                              "dsaForensicsSample",
+                              "topCountries",
+                              "activeSurfaces",
+                              "externalAgencyDetected",
+                              "beneficiaryNames",
+                              "pixelCapi",
+                              "funnel",
+                              "pitchHooks",
+                              "snapshotHash"
+                            ]
+                          },
+                          "error": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "target",
+                          "ok"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "succeeded",
+                    "failed",
+                    "results"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or blocked SSRF target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Auth misconfigured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
