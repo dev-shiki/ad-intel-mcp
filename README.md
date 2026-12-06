@@ -2,6 +2,8 @@
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20x402-F59E0B?style=flat-square)](https://mcp-ads.novrana.com/mcp)
 [![Live Inspector](https://img.shields.io/badge/Live%20Inspector-ads.novrana.com-10B981?style=flat-square)](https://ads.novrana.com)
+[![RapidAPI](https://img.shields.io/badge/RapidAPI-Ad%20Intel%20API-0055FF?style=flat-square)](https://rapidapi.com/shikiv-ZkrHCuwAa/api/ad-intel-google-ads-transparency-eu-dsa-capi)
+[![Apify Store](https://img.shields.io/badge/Apify%20Store-Ad%20Intel%20Actor-97D700?style=flat-square)](https://apify.com/shikitoka/ad-intel-competitor-spy)
 
 > **Try it live**: [Interactive Competitor Ad & CAPI Inspector](https://ads.novrana.com) · [Leaderboard](https://ads.novrana.com/leaderboard)
 > **Embeddable SVG Badge**: `![Ad Maturity](https://ads.novrana.com/badge/linear.app.svg)`
