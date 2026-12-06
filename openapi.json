@@ -28,28 +28,33 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Advertiser domain or public HTTPS URL to audit (e.g. monday.com)"
                   },
                   "regionCode": {
                     "type": "string",
                     "minLength": 2,
-                    "maxLength": 2
+                    "maxLength": 2,
+                    "description": "Optional 2-letter ISO-3166-1 alpha-2 country code filter (e.g. US, DE, GB)"
                   },
                   "maxCreatives": {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 60,
-                    "default": 25
+                    "default": 25,
+                    "description": "Maximum active Google Ads Transparency creatives to sample (1-60)"
                   },
                   "inspectDsaSampleCount": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 5,
-                    "default": 1
+                    "default": 1,
+                    "description": "Number of top creatives to inspect for EU Digital Services Act (DSA) country impressions (0-5)"
                   },
                   "bypassCache": {
                     "type": "boolean",
-                    "default": false
+                    "default": false,
+                    "description": "Force fresh upstream Google Ads RPC, DNS CNAME, and HTML probes instead of 10-minute cache"
                   }
                 },
                 "required": [
@@ -762,13 +767,15 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Advertiser domain, URL, or Google Advertiser ID (AR...) to inspect"
                   },
                   "minDaysActive": {
                     "type": "number",
                     "minimum": 0,
                     "maximum": 3650,
-                    "default": 0
+                    "default": 0,
+                    "description": "Minimum number of days a creative has remained active to filter evergreen winners (0-3650)"
                   },
                   "format": {
                     "type": "string",
@@ -777,19 +784,22 @@
                       "IMAGE",
                       "VIDEO",
                       "UNKNOWN"
-                    ]
+                    ],
+                    "description": "Optional ad creative format filter (TEXT, IMAGE, VIDEO, or UNKNOWN)"
                   },
                   "maxCreatives": {
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 60,
-                    "default": 30
+                    "default": 30,
+                    "description": "Maximum creatives to fetch from Google Ads Transparency Center (1-60)"
                   },
                   "inspectDsaTopN": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 8,
-                    "default": 3
+                    "default": 3,
+                    "description": "Number of longest-running creatives to enrich with EU DSA country & beneficiary forensics (0-8)"
                   }
                 },
                 "required": [
@@ -1231,7 +1241,8 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Advertiser domain or public URL to X-ray for client pixels, ads.txt, and first-party CAPI DNS CNAMEs"
                   }
                 },
                 "required": [
@@ -1480,10 +1491,12 @@
                     "items": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 253
+                      "maxLength": 253,
+                      "description": "Competitor advertiser domain or URL"
                     },
                     "minItems": 2,
-                    "maxItems": 5
+                    "maxItems": 5,
+                    "description": "List of 2 to 5 competing advertiser domains to benchmark head-to-head"
                   }
                 },
                 "required": [
@@ -1712,7 +1725,8 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Prospect advertiser domain or public URL to generate an agency growth audit for"
                   },
                   "agencySpecialty": {
                     "type": "string",
@@ -1723,7 +1737,8 @@
                       "cro_tracking",
                       "full_funnel"
                     ],
-                    "default": "full_funnel"
+                    "default": "full_funnel",
+                    "description": "Agency specialty used to prioritize blindspots and outreach copy"
                   }
                 },
                 "required": [
@@ -1922,16 +1937,20 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Competitor advertiser domain or URL to inspect for creative drift"
                   },
                   "previousCreativeIds": {
                     "type": "array",
                     "items": {
-                      "type": "string"
-                    }
+                      "type": "string",
+                      "description": "Previously observed Google Creative ID (CR...)"
+                    },
+                    "description": "Optional array of previously active Google Creative IDs to diff against"
                   },
                   "previousSnapshotHash": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Optional previous 64-character SHA-256 snapshot hash to compare against"
                   }
                 },
                 "required": [
@@ -2102,18 +2121,21 @@
                   "target": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 253
+                    "maxLength": 253,
+                    "description": "Competitor advertiser domain or URL to monitor for creative and CAPI drift"
                   },
                   "webhookUrl": {
                     "type": "string",
                     "maxLength": 500,
-                    "format": "uri"
+                    "format": "uri",
+                    "description": "Public HTTPS webhook URL to receive ad drift notifications"
                   },
                   "accountId": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 120,
-                    "default": "public_api"
+                    "default": "public_api",
+                    "description": "Tenant account identifier scoping watchlist entries"
                   }
                 },
                 "required": [
@@ -2279,16 +2301,19 @@
                     "items": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 253
+                      "maxLength": 253,
+                      "description": "Advertiser domain or public URL"
                     },
                     "minItems": 1,
-                    "maxItems": 25
+                    "maxItems": 25,
+                    "description": "List of 1 to 25 advertiser domains to audit in parallel"
                   },
                   "concurrency": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 6,
-                    "default": 4
+                    "maximum": 4,
+                    "default": 2,
+                    "description": "Maximum concurrent domain audits (1-4, default 2)"
                   }
                 },
                 "required": [
