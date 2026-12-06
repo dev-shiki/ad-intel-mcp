@@ -130,7 +130,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://ad-intel.p.rapidapi.com/v1/audit",
+        "url": "https://ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com/v1/audit",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -140,7 +140,7 @@
             },
             {
               "name": "x-rapidapi-host",
-              "value": "ad-intel.p.rapidapi.com"
+              "value": "ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com"
             }
           ]
         },
@@ -163,7 +163,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://ad-intel.p.rapidapi.com/v1/compare",
+        "url": "https://ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com/v1/compare",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -173,7 +173,7 @@
             },
             {
               "name": "x-rapidapi-host",
-              "value": "ad-intel.p.rapidapi.com"
+              "value": "ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com"
             }
           ]
         },
@@ -196,7 +196,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://ad-intel.p.rapidapi.com/v1/pitch-pack",
+        "url": "https://ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com/v1/pitch-pack",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -206,7 +206,7 @@
             },
             {
               "name": "x-rapidapi-host",
-              "value": "ad-intel.p.rapidapi.com"
+              "value": "ad-intel-google-ads-transparency-eu-dsa-capi.p.rapidapi.com"
             }
           ]
         },
