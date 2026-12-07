@@ -2,7 +2,7 @@
   "mcpServers": {
     "ad-intel": {
       "url": "https://mcp-ads.novrana.com/mcp",
-      "transport": "streamable-http"
+      "type": "streamable-http"
     }
   }
 }
